@@ -1,0 +1,42 @@
+h1. About
+
+Cygpacman is a port of arch linux' pacman to cygwin.
+Currently tested only one configuration with minimum dependencies: using curl as external dowloader and bsdtar as archiver.  Native language translations are not supported yet.
+
+h2. What you need to build
+
+You should install the following packages[1]:
+
+* bsdtar
+* curl
+* automake
+* autoconf
+* libtool
+* make
+* gcc
+
+fn1. I could forget something. Notify me some way if I did.
+
+h2. How to build
+
+* generate build files with 
+
+pre. autoreconf -i -f
+
+* make build directory and go to it
+
+pre. mkdir obj && cd obj
+
+* configure without translations (inside build directory)
+
+pre. ../configure --disable-nls
+
+* make and install (inside build directory)
+
+pre. make && make install
+
+* modify pacman settings in @/etc/pacman.conf@ for your needs
+
+h2. How it works on Cygwin
+
+The core problem of porting pacman (as well as any other packagers) is @fakeroot@ which does not want to compile under Cygwin. Fortunely you almost always have a root access to Cygwin file system, so you don't need fakeroot. I just diabled user ID verification and made fake call for @fakeroot@.
