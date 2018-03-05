@@ -1,6 +1,6 @@
 h1. About
 
-Cygpacman is a port of arch linux' pacman to cygwin.
+Cygpacman is a port of Arch Linux' Pacman to Cygwin.
 Currently tested only one configuration with minimum dependencies: using curl as external dowloader and bsdtar as archiver.  Native language translations are not supported yet.
 
 h2. What you need to build
@@ -39,4 +39,4 @@ pre. make && make install
 
 h2. How it works on Cygwin
 
-The core problem of porting pacman (as well as any other packagers) is @fakeroot@ which does not want to compile under Cygwin. Fortunely you almost always have a root access to Cygwin file system, so you don't need fakeroot. I just diabled user ID verification and made fake call for @fakeroot@.
+The core problem of porting Pacman (as well as any other packagers) is @fakeroot@ which does not want to compile under Cygwin. Fortunely you almost always have a root access to Cygwin file system, so you don't need fakeroot. I just diabled user ID verification and made fake call for @fakeroot@.
